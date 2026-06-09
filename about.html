@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illyrian Travel</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+ 
+
+
+
+
+
+
+
+    
+    <style>
+          #spanii{
+            color: white;
+        }
+
+        /* Rregullat Globale */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigacioni */
+        nav {
+            background: #ffffff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 75px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0F172A, #1D4ED8, #60A5FA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.15);
+        }
+
+        .nav-logo-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .nav-logo-text span:first-child {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #29a7f5;
+            text-transform: uppercase;
+        }
+
+        .nav-logo-text span:last-child {
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none; /* Fshihet në pajisje mobile për eksperience më të mirë */
+            }
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: #475569;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+ .nav-links a:hover {
+            color: #475569;
+            background: transparent;
+        }
+
+        .nav-links a:active {
+            color: #1D4ED8;
+            background: #f1f5f9;
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 16px;
+            right: 16px;
+            height: 2.5px;
+            background: linear-gradient(135deg, #1D4ED8, #60A5FA);
+            border-radius: 4px;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.08);
+            margin: 0 12px;
+        }
+
+        /* Kutia e kërkimit (Uiverse.io) e integruar në Navbar */
+        .group {
+            display: flex;
+            line-height: 28px;
+            align-items: center;
+            position: relative;
+            max-width: 210px;
+        }
+
+        @media (max-width: 768px) {
+            .group {
+                display: none; /* Fshihet në mobile që të mos zërë hapësirë */
+            }
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+        }
+
+        /* Navigacioni */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 24px; font-weight: bold; color: #333; }
+        .logo span { color: #1D4ED8; }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            position: relative;
+            padding: 5px 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #1D4ED8 !important; font-weight: 500; }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            right: 50%;
+            height: 3px;
+            background: linear-gradient(135deg, #1D4ED8, #60A5FA);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover::after { left: 14px; right: 14px; }
+
+        /* Seksioni kryesor */
+        .hero-section { flex: 1; padding: 50px 40px; text-align: center; }
+
+        /* Footer */
+        footer {
+            background-color: #0300b6;
+            width: 100%;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .input {
+            width: 100%;
+            height: 40px;
+            line-height: 28px;
+            padding: 0 1rem 0 2.5rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            outline: none;
+            background-color: #f8fafc;
+            color: #0f172a;
+            transition: all .3s ease;
+        }
+
+        .input::placeholder {
+            color: #94a3b8;
+        }
+
+        .input:focus, .input:hover {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .icon {
+            position: absolute;
+            left: 1rem;
+            fill: #94a3b8;
+            width: 1rem;
+            height: 1rem;
+            pointer-events: none;
+            transition: fill 0.3s ease;
+        }
+
+        .input:focus ~ .icon {
+            fill: #1D4ED8;
+        }
+
+        /* Butoni Book Now */
+        .nav-cta {
+            font-family: 'Jost', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            padding: 10px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0F172A, #1D4ED8, #60A5FA);
+            color: white;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.3);
+        }
+
+        .nav-cta:active {
+            transform: translateY(0);
+        }
+
+        /* Overlay Sfondi */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Sidebar / Paneli Anësor */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 390px;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 999;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -8px 0 32px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #1D4ED8;
+            letter-spacing: 0.02em;
+        }
+
+        .sidebar-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-close:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .sidebar-body {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .form-group input {
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            color: #0f172a;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .sidebar-submit {
+            margin-top: auto;
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            padding: 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0F172A, #1D4ED8, #60A5FA);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+        }
+
+        .sidebar-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 4rem;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        @media (max-width: 991px) {
+            .hero-card {
+                flex-direction: column;
+                padding: 2.5rem;
+                gap: 2.5rem;
+            }
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            line-height: 1.15;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.75rem;
+            }
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #0F172A, #1D4ED8, #60A5FA);
+            color: white;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #64748b;
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 480px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+
+        .btn-primary {
+            font-family: 'Jost', sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            font-family: 'Jost', sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Hero Image */
+        .hero-image-wrapper {
+            flex: 1;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Floating Premium Badge */
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: #ffffff;
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        @media (max-width: 576px) {
+            .hero-badge {
+                bottom: 12px;
+                left: 12px;
+            }
+        }
+
+        .badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(29, 78, 216, 0.1);
+            color: #1D4ED8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge-text-top {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #94a3b8;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-text-bottom {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+
+        .nav-links a:hover {
+            color: #1D4ED8;
+            background: #f1f5f9;
+        }
+
+        /* KODI QË SHTON VIJËN E KALTËR GRADIENT POSHTË */
+        .nav-links a.active {
+            color: #1D4ED8 !important;
+            font-weight: 500;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 14px;
+            right: 14px;
+            height: 3px; /* Trashësia e vijës */
+            background: linear-gradient(135deg, #1D4ED8, #60A5FA); /* Ngjyra e kaltër gradient */
+            border-radius: 4px;
+            display: block;
+
+
+
+       .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            right: 50%;
+            height: 3px;
+            background: linear-gradient(135deg, #1D4ED8, #60A5FA);
+            border-radius: 4px;
+            display: block;
+            transition: all 0.3s ease; /* Kjo krijon një animacion të bukur kur hapet vija */
+        }
+
+        /* Shfaqim vijën plotësisht kur linku është aktiv ose kur kalojmë mausin */
+        .nav-links a.active::after,
+        .nav-links a:hover::after {
+            left: 14px;
+            right: 14px;
+        }
+
+        /* Stili për Seksionin Kryesor dhe Butonin */
+        .hero-section {
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #1D4ED8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+        }
+
+        .btn-primary a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+
+
+
+
+        }
+
+        .page-hero{
+            text-align: center;
+        }
+        .container-main{
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+    
+
+     <!-- Navigacioni -->
+    <nav>
+        <!-- Logo -->
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+            </div>
+            <div class="nav-logo-text">
+                <span>Illyrian</span>
+                <span>Travel</span>
+            </div>
+        </a>
+
+        <!-- Linket e Menu-se -->
+        <div class="nav-links">
+            <a href="home.html" class="active">Home</a>
+            <a href="destinations.html">Destinations</a>
+            <a href="packages.html">Packages</a>
+            <div class="nav-divider"></div>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <!-- Aksionet në të djathtë (Kërkimi + Butoni Book) -->
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <!-- Kutia e Kërkimit e stiluar nga Uiverse.io -->
+            <div class="group">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <g>
+                        <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"></path>
+                    </g>
+                </svg>
+                <input placeholder="Search destination" type="search" class="input">
+            </div>
+
+            <!-- Butoni Kryesor -->
+            <button class="nav-cta">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- Sfondi i Errët (Overlay) -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar / Paneli Anësor për Rezervim -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Book a Trip</h2>
+            <button class="sidebar-close" id="btnCloseSidebar">&#x2715;</button>
+        </div>
+        <div class="sidebar-body">
+            <div class="form-group">
+                <label>Destination</label>
+                <input type="text" placeholder="Where do you want to go?" />
+            </div>
+            <div class="form-group">
+                <label>Check In</label>
+                <input type="date" />
+            </div>
+            <div class="form-group">
+                <label>Check Out</label>
+                <input type="date" />
+            </div>
+            <div class="form-group">
+                <label>Guests</label>
+                <input type="number" placeholder="Number of guests" min="1" />
+            </div>
+            <button class="sidebar-submit">Confirm Booking</button>
+        </div>
+    </div>
+
+
+<div class="overlay" id="overlay"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2 data-i18n="sidebar_title">Book a Trip</h2>
+    <button class="sidebar-close" id="btnCloseSidebar">&#x2715;</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="form-group"><label data-i18n="sidebar_dest">Destination</label><input type="text" class="uiverse-input" data-i18n="sidebar_dest_ph" data-i18n-attr="placeholder" placeholder="Where to?" /></div>
+    <div class="form-group"><label data-i18n="sidebar_checkin">Check In</label><input type="date" class="uiverse-input" /></div>
+    <div class="form-group"><label data-i18n="sidebar_checkout">Check Out</label><input type="date" class="uiverse-input" /></div>
+    <div class="form-group"><label data-i18n="sidebar_guests">Guests</label><input type="number" class="uiverse-input" min="1" placeholder="1" /></div>
+    <button class="sidebar-submit" data-i18n="sidebar_submit">Confirm Booking</button>
+  </div>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"><img src="css/Gemini_Generated_Image_ckb0qgckb0qgckb0.png" alt="1"></div>
+  <div class="page-hero-content">
+    <h1 class="page-hero-title" data-i18n="about_hero_title">About Illyrian Travel</h1>
+    <p class="page-hero-sub" data-i18n="about_hero_sub">Illyrian Travel is the best agency to create an unforgettagble experience.</p>
+  </div>
+</div>
+
+<div class="container-main">
+
+  <div class="mission-grid">
+    <div>
+      <h2 class="section-title" data-i18n="about_mission_title">About Us</h2>
+      <p class="section-desc" data-i18n="about_mission_desc">We believe every traveler deserves to experience the world's <br> hidden wonders with comfort, authenticity, and joy. Founded in Tirana, Illyrian Travel brings the spirit of the <br> ancient Illyrian explorers into modern-day adventures.</p>
+    </div>
+    <div class="mission-img" style="border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.08)">
+      <!-- <img src="/santorini.jpg" alt="Santorini" style="width:100%;height:320px;object-fit:cover" onerror="this.src='https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&q=80'" />
+    </div>
+  </div> -->
+
+
+  
+<!-- Why Choose Us -->
+<section class="why-us">
+    <h2 class="section-title">Why Choose Illyrian Travel?</h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <h3>🌍 Unique Destinations</h3>
+            <p>Discover hidden gems and breathtaking locations across Europe and beyond.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>⭐ Premium Service</h3>
+            <p>We provide personalized travel experiences tailored to your needs.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🛡️ Safe Travel</h3>
+            <p>Your comfort and safety are our highest priorities on every journey.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>💰 Best Prices</h3>
+            <p>Enjoy competitive prices without compromising quality and comfort.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+    <h2 class="section-title">Meet Our Team</h2>
+
+    <div class="team-grid">
+
+        <div class="team-card">
+            <img src="css/her.PNG" alt="">
+            <h3>Princ Bardhaj</h3>
+            <p>Founder & CEO</p>
+        </div>
+
+        <div class="team-card">
+            <img src="css/fwe.PNG" alt="">
+            <h3>Diellor Rabushaj</h3>
+            <p>Travel Consultant</p>
+        </div>
+
+        <div class="team-card">
+            <img src="css/ewg.PNG" alt="">
+            <h3>Riad Syla</h3>
+            <p>Tour Manager</p>
+        </div>
+
+    </div>
+</section>
+
+
+    
+
+ 
+
+  
+    <script>
+        // Deklarimi i elementeve
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const btnBookNow = document.querySelector('.nav-cta');
+        const btnStartPlanning = document.getElementById('btnStartPlanning');
+        const btnCloseSidebar = document.getElementById('btnCloseSidebar');
+
+        // Funksioni për të hapur Sidebar-in
+        function openSidebar() {
+            sidebar.classList.add('open');
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden'; // Bllokon scroll-in e faqes kur sidebar është i hapur
+        }
+
+        // Funksioni për të mbyllur Sidebar-in
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+            document.body.style.overflow = ''; // Rikthen scroll-in normal
+        }
+
+        // Event Listeners për klikimet
+        if (btnBookNow) {
+            btnBookNow.addEventListener('click', openSidebar);
+        }
+        if (btnStartPlanning) {
+            btnStartPlanning.addEventListener('click', openSidebar);
+        }
+        if (btnCloseSidebar) {
+            btnCloseSidebar.addEventListener('click', closeSidebar);
+        }
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+
+        // Mbyllja me butonin 'Escape' në tastierë
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeSidebar();
+            }
+        });
+
+
+
+
+    </script>
+</body>
+</html>
